@@ -14,8 +14,8 @@ export default class AlUsdSummary extends React.Component {
       const totalUsdcCurve = Math.round(this.props.lps.alUsdInUsdcCurve/10000+this.props.lps.usdcInUsdcCurve/10000)/100;
         return (
             <div className="summary">
-                <span>To see the current APR of each pool, head over to the <Link to="/earn">Earn subpage</Link></span>
-                {/*<h3>Backing surplus</h3>
+                {/*<span>To see the current APR of each pool, head over to the <Link to="/earn">Earn subpage</Link></span>
+                <h3>Backing surplus</h3>
                 <span>Mainnet backing surplus: <b>{styleNumber(Math.round(this.props.surplus.alUsdMainnet))} alUSD</b></span>
                 <br/>
                 <span>(+) Elixir held alUSD backing in LPs: <b>{styleNumber(Math.round(this.props.surplus.alUsdBackingTokensInElixir))}</b></span>

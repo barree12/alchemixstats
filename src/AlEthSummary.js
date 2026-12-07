@@ -15,8 +15,8 @@ export default class AlEthSummary extends React.Component {
 
         return (
             <div className="summary">
-                <span>To see the current APR of each pool, head over to the <Link to="/earn">Earn subpage</Link></span>
-                {/*<h3>Backing surplus</h3>
+                {/*<span>To see the current APR of each pool, head over to the <Link to="/earn">Earn subpage</Link></span>
+                <h3>Backing surplus</h3>
                 <span>Mainnet backing surplus: <b>{styleNumber(Math.round(this.props.surplus.alEthMainnet))} alETH</b></span>
                 <br/>
                 <span>(+) Elixir held alETH backing in LPs: <b>{styleNumber(Math.round(this.props.surplus.alEthBackingTokensInElixir))}</b></span>

@@ -5,8 +5,8 @@ import LoadingComponent from './LoadingComponent';
 export default class Overview extends React.Component { 
 
     render(){
-        let alUsdLiquidity = this.props.lpsLoading ? 0 : Math.round(this.props.lps.alUsdIn3Crv/10000 + this.props.lps.crv3In3Crv/10000 + this.props.lps.alUsdInVelodrome/10000 + this.props.lps.usdcInVelodrome/10000 + this.props.lps.alUsdInCurveDola/10000 + this.props.lps.sdolaInCurveDola/10000 + this.props.lps.alUsdInVeloDolaAlUsd/10000 + this.props.lps.dolaInVeloDolaAlUsd/10000 + this.props.lps.alUsdInCurveFrxUsd/10000 + this.props.lps.frxUsdInCurveFrxUsd/10000 + this.props.lps.alUsdInArbiUsdc/10000 + this.props.lps.usdcInArbiUsdc/10000 + this.props.lps.alUsdInUsdcCurve/10000 + this.props.lps.usdcInUsdcCurve/10000)/100;
-        let alEthLiquidity = (this.props.lpsLoading || this.props.tokenPricesLoading) ? 0 : Math.round((this.props.lps.alEthInAlEthWethCrv + this.props.lps.alEthInSaddle + this.props.lps.wethInAlEthWethCrv + this.props.lps.wethInSaddle + this.props.lps.sEthInSaddle + this.props.lps.alEthInVelodrome + this.props.lps.wethInVelodrome + this.props.lps.alEthInFrxEthCrv + this.props.lps.frxEthInFrxEthCrv + this.props.lps.pxEthInVeloAlEth + this.props.lps.alEthInVeloAlEth + this.props.lps.alEthInArbiWeth + this.props.lps.wethInArbiWeth)*this.props.ethPrice/10000)/100;
+        let alUsdLiquidity = this.props.lpsLoading ? 0 : Math.round(this.props.lps.alUsdIn3Crv/10000 + this.props.lps.crv3In3Crv/10000 + this.props.lps.alUsdInCurveDola/10000 + this.props.lps.sdolaInCurveDola/10000 + this.props.lps.alUsdInCurveFrxUsd/10000 + this.props.lps.frxUsdInCurveFrxUsd/10000 + this.props.lps.alUsdInUsdcCurve/10000 + this.props.lps.usdcInUsdcCurve/10000)/100;
+        let alEthLiquidity = (this.props.lpsLoading || this.props.tokenPricesLoading) ? 0 : Math.round((this.props.lps.alEthInAlEthWethCrv + this.props.lps.alEthInSaddle + this.props.lps.wethInAlEthWethCrv + this.props.lps.wethInSaddle + this.props.lps.sEthInSaddle + this.props.lps.alEthInFrxEthCrv + this.props.lps.frxEthInFrxEthCrv)*this.props.ethPrice/10000)/100;
         let deposits = Math.round((this.props.stablecoinDeposits + this.props.ethDepositsUsd)*100)/100;
         return (
             <>
@@ -28,14 +28,10 @@ export default class Overview extends React.Component {
                             <h3>alAssets</h3>
                             <div className="small-table-inner-7">
                                 <span className="small-table-row"><img src={ require('./logos/alusd.svg').default } alt="alethcurve logo" className="image" /></span><span className="table-text-bold">alUSD</span><span className="table-text-bold"></span>
-                                <span className="small-table-row"></span><span className="table-text-title-margin">Total liquidity</span><span className="important-5">${alUsdLiquidity}M</span>
-                                {/*<span className="small-table-row"></span><span className="table-text-title-margin">alUSD price</span><span className="important-5">{Math.round(this.props.alUsdPeg.usdc.peg[this.props.alUsdPeg.usdc.peg.length-1]*10000)/10000}</span>
-                                <span className="small-table-row"></span><span className="table-text-title-margin">Collat. ratio</span><span className="important-5">{/*alUsdCollateralNotReceived ? "-" : Math.round(alUsdCollateralRatio*100)}-</span>*/}
+                                <span className="small-table-row"></span><span className="table-text-title-margin">Mainnet liquidity</span><span className="important-5">${alUsdLiquidity}M</span>
                                 <span className="small-table-row"></span><span className="important-4"></span><span className="table-text-bold"></span>
                                 <span className="small-table-row"><img src={ require('./logos/aleth_blue.svg').default } alt="alethcurve logo" className="image" /></span><span className="table-text-bold">alETH</span><span></span>
-                                <span className="small-table-row"></span><span className="table-text-title-margin">Total liquidity</span><span className="important-5">${alEthLiquidity}M</span>
-                                {/*<span className="small-table-row"></span><span className="table-text-title-margin">alETH price</span><span className="important-5">{Math.round(this.props.alEthPeg.peg[this.props.alEthPeg.peg.length-1]*10000)/10000}</span>
-                                <span className="small-table-row"></span><span className="table-text-title-margin">Collat. ratio</span><span className="important-5">{/*alEthCollateralNotReceived ? "-" : Math.round(alEthCollateralRatio*100)}-</span>*/}
+                                <span className="small-table-row"></span><span className="table-text-title-margin">Mainnet liquidity</span><span className="important-5">${alEthLiquidity}M</span>
                             </div>
                         </div>
                         <div className="small-table-4">

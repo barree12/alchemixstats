@@ -317,8 +317,8 @@ export default class App extends React.Component {
     const startingDate = new Date(Number(result[0].timestamp) * 1000);
     let currentDate = startingDate.toISOString().split('T')[0];
     let alchemistStats = [];
-    let formattedStats = { date: [], usdMainnetMyt: [], usdMainnetDebt: [], ethMainnetMyt: [], ethMainnetDebt: [], usdOptimismMyt: [], usdOptimismDebt: [], ethOptimismMyt: [], ethOptimismDebt: [], usdArbitrumMyt: [], usdArbitrumDebt: [], ethArbitrumMyt: [], ethArbitrumDebt: [] }
-    let statObject = { date: currentDate, usdMainnet: { myt: 0, debt: 0 }, ethMainnet: { myt: 0, debt: 0 }, usdOptimism: { myt: 0, debt: 0 }, ethOptimism: { myt: 0, debt: 0 }, usdArbitrum: { myt: 0, debt: 0 }, ethArbitrum: { myt: 0, debt: 0 } };
+    let formattedStats = { date: [], usdMainnetMyt: [], usdMainnetDebt: [], ethMainnetMyt: [], ethMainnetDebt: [], usdOptimismMyt: [], usdOptimismDebt: [], ethOptimismMyt: [], ethOptimismDebt: [], usdArbitrumMyt: [], usdArbitrumDebt: [], ethArbitrumMyt: [], ethArbitrumDebt: [], usdBaseMyt: [], usdBaseDebt: [] };
+    let statObject = { date: currentDate, usdMainnet: { myt: 0, debt: 0 }, ethMainnet: { myt: 0, debt: 0 }, usdOptimism: { myt: 0, debt: 0 }, ethOptimism: { myt: 0, debt: 0 }, usdArbitrum: { myt: 0, debt: 0 }, ethArbitrum: { myt: 0, debt: 0 }, usdBase: { myt: 0, debt: 0 } };
     for(let i=0;i<result.length;i++){
       try {
           const date = new Date(Number(result[i].timestamp) * 1000);
@@ -335,6 +335,8 @@ export default class App extends React.Component {
           if(result[i].chain === "optimism" && result[i].alchemist === addresses.optimismEthAlchemist){ statObject.ethOptimism.myt = Math.round(result[i].myttvl/Math.pow(10, 18)); statObject.ethOptimism.debt = Math.round(result[i].totalDebt/Math.pow(10, 18)) }
           if(result[i].chain === "arbitrumOne" && result[i].alchemist === addresses.arbitrumUsdcAlchemist){ statObject.usdArbitrum.myt = Math.round(result[i].myttvl/Math.pow(10, 22))/100; statObject.usdArbitrum.debt = Math.round(result[i].totalDebt/Math.pow(10, 22))/100 }
           if(result[i].chain === "arbitrumOne" && result[i].alchemist === addresses.arbitrumEthAlchemist){ statObject.ethArbitrum.myt = Math.round(result[i].myttvl/Math.pow(10, 18)); statObject.ethArbitrum.debt = Math.round(result[i].totalDebt/Math.pow(10, 18)) }
+          if(result[i].chain === "base" && result[i].alchemist === addresses.baseUsdcAlchemist){ statObject.usdBase.myt = Math.round(result[i].myttvl/Math.pow(10, 22))/100; statObject.usdBase.debt = Math.round(result[i].totalDebt/Math.pow(10, 22))/100 }
+
       }
       catch (err) {
         console.log(err)
@@ -355,6 +357,8 @@ export default class App extends React.Component {
         formattedStats.usdArbitrumDebt[i] = alchemistStats[i].usdArbitrum.debt;
         formattedStats.ethArbitrumMyt[i] = alchemistStats[i].ethArbitrum.myt;
         formattedStats.ethArbitrumDebt[i] = alchemistStats[i].ethArbitrum.debt;
+        formattedStats.usdBaseMyt[i] = alchemistStats[i].usdBase.myt;
+        formattedStats.usdBaseDebt[i] = alchemistStats[i].usdBase.debt;
       }
       catch (err) {
         console.log(err)
@@ -367,8 +371,8 @@ export default class App extends React.Component {
     const startingDate = new Date(Number(result[0].timestamp) * 1000);
     let currentDate = startingDate.toISOString().split('T')[0];
     let transmuterStats = [];
-    let formattedStats = { date: [], usdMainnet: [], ethMainnet: [], usdOptimism: [], ethOptimism: [], usdArbitrum: [], ethArbitrum: [] }
-    let statObject = { date: currentDate, usdMainnet: 0, ethMainnet: 0, usdOptimism: 0, ethOptimism: 0, usdArbitrum: 0, ethArbitrum: 0 };
+    let formattedStats = { date: [], usdMainnet: [], ethMainnet: [], usdOptimism: [], ethOptimism: [], usdArbitrum: [], ethArbitrum: [], usdBase: [] }
+    let statObject = { date: currentDate, usdMainnet: 0, ethMainnet: 0, usdOptimism: 0, ethOptimism: 0, usdArbitrum: 0, ethArbitrum: 0, usdBase: 0 };
     for(let i=0;i<result.length;i++){
       try {
           const date = new Date(Number(result[i].timestamp) * 1000);
@@ -385,6 +389,8 @@ export default class App extends React.Component {
           if(result[i].chain === "optimism" && result[i].transmuter === addresses.optimismAlEthTransmuter){ statObject.ethOptimism = Math.round(result[i].totalLocked/Math.pow(10, 18)); }
           if(result[i].chain === "arbitrumOne" && result[i].transmuter === addresses.arbitrumAlUsdTransmuter){ statObject.usdArbitrum = Math.round(result[i].totalLocked/Math.pow(10, 22))/100; }
           if(result[i].chain === "arbitrumOne" && result[i].transmuter === addresses.arbitrumAlEthTransmuter){ statObject.ethArbitrum = Math.round(result[i].totalLocked/Math.pow(10, 18)); }
+          if(result[i].chain === "base" && result[i].transmuter === addresses.baseAlUsdTransmuter){ statObject.usdBase = Math.round(result[i].totalLocked/Math.pow(10, 22))/100; }
+
       }
       catch (err) {
         console.log(err)
@@ -405,6 +411,7 @@ export default class App extends React.Component {
         formattedStats.usdArbitrum[i] = transmuterStats[i].usdArbitrum;
         formattedStats.ethArbitrum[i] = transmuterStats[i].ethArbitrum;
         formattedStats.ethArbitrum[i] = transmuterStats[i].ethArbitrum;
+        formattedStats.usdBase[i] = transmuterStats[i].usdBase;
       }
       catch (err) {
         console.log(err)
@@ -889,7 +896,7 @@ export default class App extends React.Component {
   let v3ArbitrumAlchemistEthTvlUsd = (this.state.tokenPricesLoading || this.state.alchemistStatsLoading) ? 0 : Math.round(this.state.alchemistStats.ethArbitrumMyt[this.state.alchemistStats.ethArbitrumMyt.length-1]*this.state.tokenPrices.eth/10000)/100;
   let alcxTotalMarketcap = (this.state.alcxDataLoading || this.state.debankDataLoading) ? 0 : Math.round(this.state.alcxData.marketcap*100 + this.state.debankData.alcxInTreasury/10000)/100;
   let ethDeposits = (this.props.v2CurrentLoading || this.state.alchemistStatsLoading) ? 0 : Math.round(this.state.alchemistStats.ethMainnetMyt[this.state.alchemistStats.ethMainnetMyt.length-1] + this.state.alchemistStats.ethOptimismMyt[this.state.alchemistStats.ethOptimismMyt.length-1]);
-  let stablecoinDeposits = (this.props.v2CurrentLoading || this.state.alchemistStatsLoading) ? 0 : Math.round((this.state.alchemistStats.usdMainnetMyt[this.state.alchemistStats.usdMainnetMyt.length-1] + this.state.alchemistStats.usdOptimismMyt[this.state.alchemistStats.usdOptimismMyt.length-1] + this.state.alchemistStats.usdArbitrumMyt[this.state.alchemistStats.usdArbitrumMyt.length-1])*100)/100;
+  let stablecoinDeposits = (this.props.v2CurrentLoading || this.state.alchemistStatsLoading) ? 0 : Math.round((this.state.alchemistStats.usdMainnetMyt[this.state.alchemistStats.usdMainnetMyt.length-1] + this.state.alchemistStats.usdOptimismMyt[this.state.alchemistStats.usdOptimismMyt.length-1] + this.state.alchemistStats.usdArbitrumMyt[this.state.alchemistStats.usdArbitrumMyt.length-1] + this.state.alchemistStats.usdBaseMyt[this.state.alchemistStats.usdBaseMyt.length-1])*100)/100;
   let ethDepositsUsd = Math.round((v3MainnetAlchemistEthTvlUsd + v3OptimismAlchemistEthTvlUsd)*100)/100;
   let alEthFrxEthTotalValue = (this.state.tokenPricesLoading || this.state.stakingLoading) ? 0 : this.state.alAssetCrvSupply.alEthFrxEthValue * this.state.tokenPrices.eth;
   let alEthWethArbiTotalValue = (this.state.tokenPricesLoading || this.state.stakingLoading) ? 0 : this.state.alAssetCrvSupply.arbiAlEthWeth * this.state.tokenPrices.eth;
@@ -916,14 +923,14 @@ export default class App extends React.Component {
         <div onClick={() => this.toggleLightMode()}>
           {this.state.isDarkMode ? <img className="image-menu" src={ require('./logos/dark_mode.png').default } alt="dark mode button" /> : <img className="image-menu" src={ require('./logos/light_mode.png').default } alt="light mode button" />}
         </div>
-        <div className="header-switcher">
+        {/*<div className="header-switcher">
           <Link to="/" style={{ textDecoration: 'none' }}>
             <img className="header-button" src={ require('./logos/stats_active.svg').default } alt="stats button" />
           </Link>
           <Link to="/earn" style={{ textDecoration: 'none' }}>
             <img className="header-button" src={ require('./logos/earn_inactive.svg').default } alt="earn button" />
           </Link>
-        </div>
+        </div>*/}
       </div>
       <br/>
       <Overview 

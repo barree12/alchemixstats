@@ -5,6 +5,7 @@ import ChartOptiTransmuterUsd from './charts/ChartOptiTransmuterUsd';
 import ChartOptiTransmuterEth from './charts/ChartOptiTransmuterEth';
 import ChartArbiTransmuterUsd from './charts/ChartArbiTransmuterUsd';
 import ChartArbiTransmuterEth from './charts/ChartArbiTransmuterEth';
+import ChartBaseTransmuterUsd from './charts/ChartBaseTransmuterUsd';
 //import { Switch } from '@mui/material';
 //import LoadingComponent from './LoadingComponent';
 //import { formatDate, datesEqual, wait  } from './Functions';
@@ -40,6 +41,12 @@ export default class Transmuters extends React.Component {
                     <div className="chart-title">
                       <h3>Mainnet ETH Transmuter TVL</h3>
                       <ChartMainnetTransmuterEth transmuterStats={this.props.transmuterStats} />
+                    </div>
+                </div>
+                <div className="section-wrapper">
+                    <div className="chart-title">
+                    <h3>Base USD Transmuter TVL</h3>
+                    <ChartBaseTransmuterUsd transmuterStats={this.props.transmuterStats} />
                     </div>
                 </div>
                 <div className="section-wrapper">

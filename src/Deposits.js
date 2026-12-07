@@ -5,9 +5,11 @@ import ChartOptiAlchemistTVL from './charts/ChartOptiAlchemistTVL';
 import ChartOptiAlchemistEthTVL from './charts/ChartOptiAlchemistEthTVL';
 import ChartArbiAlchemistTVL from './charts/ChartArbiAlchemistTVL';
 import ChartArbiAlchemistEthTVL from './charts/ChartArbiAlchemistEthTVL';
+import ChartBaseAlchemistTVL from './charts/ChartBaseAlchemistTVL';
 //import { Switch } from '@mui/material';
 import OptiSummary from './OptiSummary';
 import ArbiSummary from './ArbiSummary';
+import BaseSummary from './BaseSummary';
 //import LoadingComponent from './LoadingComponent';
 //import { formatDate, datesEqual, wait  } from './Functions';
 
@@ -45,9 +47,9 @@ export default class Deposits extends React.Component {
                         <div className="small-table">
                             <h3>Alchemist Deposits</h3>
                             <div className="small-table-inner-2">
-                            <span className="small-table-row"></span><span className="table-text-bold">TVL</span><span className="table-text-bold">Deposit cap</span>
-                            <span className="small-table-row"><img src={ require('./logos/usdc.png').default } alt="USDC logo" className="image" />USDC</span><span className="important-2">${this.props.alchemistStats.usdMainnetMyt[this.props.alchemistStats.usdMainnetMyt.length-1]}M</span><span className="table-text-bold">${}M</span>
-                            <span className="small-table-row"><img src={ require('./logos/eth.png').default } alt="ETH logo" className="image" />WETH</span><span className="important-4"><span>${this.props.v3MainnetAlchemistEthTvlUsd}M</span><i>({this.props.alchemistStats.ethMainnetMyt[this.props.alchemistStats.ethMainnetMyt.length-1]} ETH)</i></span><span className="table-text-bold">{} ETH</span>
+                            <span className="small-table-row"></span><span className="table-text-bold">TVL</span>
+                            <span className="small-table-row"><img src={ require('./logos/usdc.png').default } alt="USDC logo" className="image" />USDC</span><span className="important-2">${this.props.alchemistStats.usdMainnetMyt[this.props.alchemistStats.usdMainnetMyt.length-1]}M</span>
+                            <span className="small-table-row"><img src={ require('./logos/eth.png').default } alt="ETH logo" className="image" />WETH</span><span className="important-4"><span>${this.props.v3MainnetAlchemistEthTvlUsd}M</span><i>({this.props.alchemistStats.ethMainnetMyt[this.props.alchemistStats.ethMainnetMyt.length-1]} ETH)</i></span>
 
                             <span className="small-table-row-2">TOTAL</span><span className="important-3">${Math.round((this.props.alchemistStats.usdMainnetMyt[this.props.alchemistStats.usdMainnetMyt.length-1] + this.props.v3MainnetAlchemistEthTvlUsd)*100)/100}M</span>
                             </div>
@@ -63,6 +65,13 @@ export default class Deposits extends React.Component {
                     <div className="chart-title">
                       <h3>Alchemist V3 ETH TVL</h3>
                       <ChartMainnetAlchemistEthTVL alchemistStats={this.props.alchemistStats} />
+                    </div>
+                </div>
+                <BaseSummary alchemistStats={this.props.alchemistStats} v3BaseAlchemistEthTvlUsd={this.props.v3BaseAlchemistEthTvlUsd} />
+                <div className="section-wrapper">
+                    <div className="chart-title">
+                    <h3>Base Stablecoin TVL</h3>
+                    <ChartBaseAlchemistTVL alchemistStats={this.props.alchemistStats} />
                     </div>
                 </div>
                 <OptiSummary alchemistStats={this.props.alchemistStats} v3OptimismAlchemistEthTvlUsd={this.props.v3OptimismAlchemistEthTvlUsd} />

@@ -158,7 +158,7 @@ h3 {
   border-style: solid;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: left;
 }
 
 .flex-row {
@@ -316,7 +316,7 @@ h3 {
 
 .small-table-inner-2 {
   display: grid;
-  grid-template-columns: 33% 34% 33%;
+  grid-template-columns: 50% 50%;
   row-gap: 3px;
   width: 350px;
   text-align: left;
