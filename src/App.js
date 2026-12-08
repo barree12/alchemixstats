@@ -16,6 +16,9 @@ import { MaskIcon, ThemeToggle } from './Icons';
 import { applyChartTheme } from './charts/chartTheme';
 import {
   Chart as ChartJS,
+  BarController,
+  DoughnutController,
+  LineController,
   CategoryScale,
   LinearScale,
   TimeScale,
@@ -912,7 +915,12 @@ export default class App extends React.Component {
   let ethDepositsUsd = Math.round((v3MainnetAlchemistEthTvlUsd + v3OptimismAlchemistEthTvlUsd)*100)/100;
   let alEthFrxEthTotalValue = (this.state.tokenPricesLoading || this.state.stakingLoading) ? 0 : this.state.alAssetCrvSupply.alEthFrxEthValue * this.state.tokenPrices.eth;
   let alEthWethArbiTotalValue = (this.state.tokenPricesLoading || this.state.stakingLoading) ? 0 : this.state.alAssetCrvSupply.arbiAlEthWeth * this.state.tokenPrices.eth;
+  // The generic <Chart type=...> component does not register controllers,
+  // and a production build drops the ones nothing registers.
   ChartJS.register(
+    BarController,
+    DoughnutController,
+    LineController,
     CategoryScale,
     LinearScale,
     TimeScale,
