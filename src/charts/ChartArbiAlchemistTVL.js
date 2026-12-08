@@ -8,7 +8,7 @@ export default class ChartArbiAlchemistTVL extends React.Component {
        //save to png
        const canvasSave = document.getElementById('arbiAlchemistTvl');
        canvasSave.toBlob(function (blob) {
-           saveAs(blob, "arbi_alchemist_tvl.png")
+           saveAs(blob, "arbi_alchemist_usd_tvl.png")
        })
    }
 
