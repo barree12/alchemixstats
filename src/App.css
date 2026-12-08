@@ -64,12 +64,8 @@
     var(--background);
 }
 
-@font-face {
-  font-family: "Montserrat";
-  src: url("/fonts/Montserrat/Montserrat-VariableFont_wght.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
+/* The @font-face rules for the files under public/fonts are in
+   public/index.html: react-scripts cannot resolve a /fonts/... url from here. */
 
 /* Arial stretched to Montserrat's metrics so lines don't rewrap on swap. */
 @font-face {
@@ -79,30 +75,6 @@
   ascent-override: 87.17%;
   descent-override: 22.6%;
   line-gap-override: 0%;
-}
-
-/* Beaufort Pro is licensed and not in this repo. Until the three files are
-   added under public/fonts/Beaufort_Pro, headings fall back to the serifs
-   named in the heading rule. */
-@font-face {
-  font-family: "Beaufort";
-  src: url("/fonts/Beaufort_Pro/BeauLigh.woff2") format("woff2");
-  font-weight: 300;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Beaufort";
-  src: url("/fonts/Beaufort_Pro/BeauReg.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Beaufort";
-  src: url("/fonts/Beaufort_Pro/BeauMed.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
 }
 
 *,
@@ -353,6 +325,10 @@ html:has(.App-dark-mode) body {
   flex-direction: column;
   align-items: center;
   gap: 0.25rem;
+  /* A flex child of .section-wrapper: without these it grows to its widest
+     card and pushes the page sideways on narrow screens. */
+  min-width: 0;
+  max-width: 100%;
   padding: 0 1rem;
 }
 
@@ -481,6 +457,12 @@ html:has(.App-dark-mode) body {
   top: -2.875rem;
   right: -0.375rem;
   color: var(--muted-foreground);
+}
+
+/* A card with a subtitle line is taller above the canvas: lift the button by
+   that line so it stays beside the title. */
+.chart-title-explain + div .chart-download {
+  top: -4.344rem;
 }
 
 .tvl-tables,
@@ -1084,6 +1066,26 @@ html:has(.App-dark-mode) body {
     text-align: center;
   }
 
+  /* Each pool turns into a narrow column here. Percentage rows have no
+     height to resolve against, so the cells overlapped: size rows to their
+     content and let the columns wrap instead of squeezing. */
+  .small-table-3 {
+    flex-wrap: wrap;
+    gap: 1.5rem 0.5rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .small-table-inner-4,
+  .small-table-inner-5,
+  .small-table-inner-11,
+  .small-table-inner-13 {
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    align-content: start;
+    row-gap: 0.5rem;
+    margin-top: 0;
+  }
+
   .small-table-cell-title {
     flex-direction: column;
   }
@@ -1147,6 +1149,32 @@ html:has(.App-dark-mode) body {
     height: 300px;
   }
 
+  /* The fixed column widths add up to more than a phone is wide, which
+     pushed the strategy names off the left edge. */
+  .earn-yield-row {
+    width: 100%;
+  }
+
+  .earn-yield-strat {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .earn-yield-alasset {
+    width: 64px;
+  }
+
+  .earn-yield-yield,
+  .earn-yield-link {
+    width: 72px;
+  }
+
+  .map-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0.5rem;
+  }
+
   .earn-yield-chain {
     display: none;
   }
@@ -1162,6 +1190,10 @@ html:has(.App-dark-mode) body {
 
   .chart-download {
     top: -3.125rem;
+  }
+
+  .chart-title-explain + div .chart-download {
+    top: -4.594rem;
   }
 
   .general-switcher-buttons-active,

@@ -912,7 +912,6 @@ export default class App extends React.Component {
   let ethDepositsUsd = Math.round((v3MainnetAlchemistEthTvlUsd + v3OptimismAlchemistEthTvlUsd)*100)/100;
   let alEthFrxEthTotalValue = (this.state.tokenPricesLoading || this.state.stakingLoading) ? 0 : this.state.alAssetCrvSupply.alEthFrxEthValue * this.state.tokenPrices.eth;
   let alEthWethArbiTotalValue = (this.state.tokenPricesLoading || this.state.stakingLoading) ? 0 : this.state.alAssetCrvSupply.arbiAlEthWeth * this.state.tokenPrices.eth;
-  applyChartTheme(this.state.isDarkMode);
   ChartJS.register(
     CategoryScale,
     LinearScale,
@@ -926,6 +925,8 @@ export default class App extends React.Component {
     Legend,
     Filler
   )
+  // After register: the tooltip defaults do not exist until Tooltip is registered.
+  applyChartTheme(this.state.isDarkMode);
   
   return (
     <div className={`${this.state.isDarkMode ? 'App-dark-mode' : 'App'}`}>
