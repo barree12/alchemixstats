@@ -2,6 +2,8 @@ import React from 'react';
 import { Chart } from 'react-chartjs-2';
 import { calculateEmissionScheduleChart, createDateArray } from '../Functions';
 import { saveAs } from 'file-saver'; 
+import { DownloadButton } from '../Icons';
+import { chartMuted, seriesFill, seriesLine } from './chartTheme';
 
 function saveCanvas() {
        //save to png
@@ -15,7 +17,7 @@ function ChartInflation(){
 
     return (
       <div className="chart-container-2">
-          <div onClick={() => {saveCanvas()}}><img src={ require('../logos/download_button.png').default } alt="download logo" className="image-menu" /></div>
+          <DownloadButton onClick={() => {saveCanvas()}} />
         <Chart 
           type='line'
           id='inflation'
@@ -24,11 +26,11 @@ function ChartInflation(){
             datasets: [{
               label: 'Inflation',
               data: calculateEmissionScheduleChart().inflationArray,
-              backgroundColor: 'rgba(240,238,129,0.5)',
-              borderColor: 'rgba(240,238,129,1)',
-              borderWidth: 1,
+              backgroundColor: seriesFill(0),
+              borderColor: seriesLine(0),
+              borderWidth: 2,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(0),
               fill: true,
             }]
           }}
@@ -42,9 +44,9 @@ function ChartInflation(){
                   enabled: true,
                   intersect: false,
                   mode: 'nearest',
-                  cornerRadius: 1,
+                  cornerRadius: 8,
                   caretPadding: 5,
-                  caretSize: 10,
+                  caretSize: 6,
                   position: 'nearest',
                   displayColors: false,
                   callbacks: {
@@ -61,7 +63,7 @@ function ChartInflation(){
                   display: false,
                   position: 'top',
                   labels: {
-                    color: '#7b7b7b',
+                    color: chartMuted(),
                     usePointStyle: true,
                     pointStyle: 'circle'
                   }

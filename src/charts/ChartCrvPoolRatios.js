@@ -1,6 +1,8 @@
 import React from 'react';
 import { Chart } from 'react-chartjs-2';
 import { saveAs } from 'file-saver'; 
+import { DownloadButton } from '../Icons';
+import { chartMuted, seriesBar, seriesLine } from './chartTheme';
 
 export default class ChartCrvPoolRatios extends React.Component {
 
@@ -22,7 +24,7 @@ export default class ChartCrvPoolRatios extends React.Component {
 
   return (
       <div className="chart-container-3">
-        <div onClick={() => {this.saveCanvas()}}><img src={ require('../logos/download_button.png').default } alt="download logo" className="image-menu" /></div>
+        <DownloadButton onClick={() => {this.saveCanvas()}} />
         <Chart
           type='bar'
           id='poolRatios'
@@ -35,11 +37,11 @@ export default class ChartCrvPoolRatios extends React.Component {
                 Math.round(alEthFrxEthRatio*10000)/100,
                 Math.round(alUsdSdolaRatio*10000)/100,
               ],
-              backgroundColor: 'rgba(115,136,255,0.8)',
-              borderColor: 'rgba(255,204,75,1)',
-              borderWidth: 1,
+              backgroundColor: seriesBar(0),
+              borderColor: seriesBar(0),
+              borderWidth: 0,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(0),
               fill: true,
             },
             {
@@ -49,11 +51,11 @@ export default class ChartCrvPoolRatios extends React.Component {
                 Math.round((1-alEthFrxEthRatio)*10000)/100,
                 Math.round((1-alUsdSdolaRatio)*10000)/100,
               ],
-              backgroundColor: 'rgba(255,204,75,0.7)',
-              borderColor: 'rgba(255,204,75,1)',
-              borderWidth: 1,
+              backgroundColor: seriesBar(1),
+              borderColor: seriesBar(1),
+              borderWidth: 0,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(1),
               fill: true,
             }]
           }}
@@ -67,9 +69,9 @@ export default class ChartCrvPoolRatios extends React.Component {
                   enabled: true,
                   intersect: false,
                   mode: 'index',
-                  cornerRadius: 1,
+                  cornerRadius: 8,
                   caretPadding: 5,
-                  caretSize: 10,
+                  caretSize: 6,
                   position: 'nearest',
                   displayColors: false,
                   callbacks: {
@@ -93,7 +95,7 @@ export default class ChartCrvPoolRatios extends React.Component {
                   display: true,
                   position: 'top',
                   labels: {
-                    color: '#7b7b7b',
+                    color: chartMuted(),
                     usePointStyle: true,
                     pointStyle: 'circle'
                   }

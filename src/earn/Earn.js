@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 
 export default class Earn extends Component {
   render() {
-    return <div className="App">
+    return <div className="App-dark-mode">
       <div className="header-container">
         <div className="header-style">
           <img className="alchemix-logo" src={ require('../logos/alchemix-earn-logo.svg').default } alt="ALCX earn logo" />

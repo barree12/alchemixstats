@@ -1,5 +1,6 @@
 import React from 'react';
 import { Chart } from 'react-chartjs-2';
+import { chartMuted, seriesBar, seriesLine } from './chartTheme';
 
 export default class ChartRevenues extends React.Component {
 
@@ -29,31 +30,31 @@ export default class ChartRevenues extends React.Component {
             datasets: [{
               label: 'MYT fees',
               data: inverseHarvests,
-              backgroundColor: 'rgba(161,175,255,0.8)',
-              borderColor: 'rgba(240,238,129,1)',
-              borderWidth: 1,
+              backgroundColor: seriesBar(0),
+              borderColor: seriesBar(0),
+              borderWidth: 0,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(0),
               fill: true,
             },
             {
               label: 'Treasury',
               data: inverseTreasury,
-              backgroundColor: 'rgba(49,204,75,0.5)',
-              borderColor: 'rgba(240,238,129,1)',
-              borderWidth: 1,
+              backgroundColor: seriesBar(1),
+              borderColor: seriesBar(1),
+              borderWidth: 0,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(1),
               fill: true,
             },
             {
               label: 'Elixirs',
               data: inverseElixir,
-              backgroundColor: 'rgba(255,204,75,0.7)',
-              borderColor: 'rgba(240,238,129,1)',
-              borderWidth: 1,
+              backgroundColor: seriesBar(2),
+              borderColor: seriesBar(2),
+              borderWidth: 0,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(2),
               fill: true,
             }]
           }}
@@ -67,9 +68,9 @@ export default class ChartRevenues extends React.Component {
                   enabled: true,
                   intersect: false,
                   mode: 'index',
-                  cornerRadius: 1,
+                  cornerRadius: 8,
                   caretPadding: 5,
-                  caretSize: 10,
+                  caretSize: 6,
                   position: 'nearest',
                   displayColors: false,
                 },
@@ -77,7 +78,7 @@ export default class ChartRevenues extends React.Component {
                   display: true,
                   position: 'top',
                   labels: {
-                    color: '#7b7b7b',
+                    color: chartMuted(),
                     usePointStyle: true,
                     pointStyle: 'circle'
                   }

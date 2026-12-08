@@ -1,6 +1,8 @@
 import React from 'react';
 import { Chart } from 'react-chartjs-2';
 import { saveAs } from 'file-saver'; 
+import { DownloadButton } from '../Icons';
+import { chartMuted, seriesFill, seriesLine } from './chartTheme';
 
 export default class ChartArbiAlchemistEthTVL extends React.Component {
 
@@ -16,7 +18,7 @@ saveCanvas() {
     
   return (
       <div className="chart-container-3">
-        <div onClick={() => {this.saveCanvas()}}><img src={ require('../logos/download_button.png').default } alt="download logo" className="image-menu" /></div>
+        <DownloadButton onClick={() => {this.saveCanvas()}} />
         <Chart
           type='line' 
           id='arbiAlchemistEthTvl'
@@ -25,11 +27,11 @@ saveCanvas() {
             datasets: [{
               label: 'MYT Deposits',
               data: this.props.alchemistStats.ethArbitrumMyt,
-              backgroundColor: 'rgba(1, 107, 229, 0.9)',
-              borderColor: 'rgba(1, 107, 229, 1)',
-              borderWidth: 1,
+              backgroundColor: seriesFill(0),
+              borderColor: seriesLine(0),
+              borderWidth: 2,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(0),
               fill: true,
             }]
           }}
@@ -43,9 +45,9 @@ saveCanvas() {
                   enabled: true,
                   intersect: false,
                   mode: 'index',
-                  cornerRadius: 1,
+                  cornerRadius: 8,
                   caretPadding: 5,
-                  caretSize: 10,
+                  caretSize: 6,
                   position: 'nearest',
                   displayColors: false,
                   callbacks: {
@@ -62,7 +64,7 @@ saveCanvas() {
                   display: true,
                   position: 'top',
                   labels: {
-                    color: '#7b7b7b',
+                    color: chartMuted(),
                     usePointStyle: true,
                     pointStyle: 'circle'
                   }

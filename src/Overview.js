@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaskIcon } from './Icons';
 import LoadingComponent from './LoadingComponent';
 //import { formatDateNumber } from './Functions';
 
@@ -50,11 +51,11 @@ export default class Overview extends React.Component {
                             <h3>Treasury and Elixirs</h3>
                             <div className="small-table-inner-9">
                                 <span className="small-table-row"></span><span className="table-text-bold">Treasury</span><span>USD value</span>
-                                <span className="small-table-row"><img src={ require('./logos/treasury_thin.svg').default } alt="alusd3crv logo" className="image" /></span><span className="table-text-title">Total Treasury</span><span className="important-2">${Math.round((this.props.debankData.totalTreasury + this.props.debankData.totalTreasuryStrategic)/10000)/100}M</span>
+                                <span className="small-table-row"><MaskIcon src={ require('./logos/treasury_thin.svg').default } className="image" /></span><span className="table-text-title">Total Treasury</span><span className="important-2">${Math.round((this.props.debankData.totalTreasury + this.props.debankData.totalTreasuryStrategic)/10000)/100}M</span>
                                 <span className="small-table-row"><img src={ require('./logos/other_logo.png').default } alt="alusd3crv logo" className="image" /></span><span className="table-text-title">Non-ALCX Treasury</span><span className="important-2">${Math.round(this.props.debankData.nonAlcxTreasury/10000)/100}M</span>
                                 <span className="small-table-row"></span><span className="important-4"></span><span className="table-text-bold"></span>
                                 <span className="small-table-row"></span><span className="table-text-bold">Elixirs</span><span>USD value</span>
-                                <span className="small-table-row"><img src={ require('./logos/transmuter.svg').default } alt="alusd3crv logo" className="image" /></span><span className="table-text-title">Total Elixirs</span><span className="important-2">${Math.round(this.props.debankData.totalElixir/10000)/100}M</span>
+                                <span className="small-table-row"><MaskIcon src={ require('./logos/transmuter.svg').default } className="image" /></span><span className="table-text-title">Total Elixirs</span><span className="important-2">${Math.round(this.props.debankData.totalElixir/10000)/100}M</span>
 
                                 {/*<span className="small-table-row"><img src={ require('./logos/alusd_crv.png').default } alt="alusd3crv logo" className="image" /></span><span className="table-text-title">alUSD3Crv</span><span className="table-text-bold">{Math.round(this.props.treasury.cvxAlUsd3CrvElixir/10000)/100}M</span><span className="important-2">${Math.round(this.props.treasury.cvxAlUsd3CrvElixir/10000)/100}M</span>
                                 <span className="small-table-row"><img src={ require('./logos/eth_aleth.png').default } alt="alethcurve logo" className="image" /></span><span className="table-text-title">alETHCrv</span><span className="table-text-bold">{Math.round(this.props.treasury.cvxAlEthCrvElixir)}</span><span className="important-2">${Math.round(this.props.elixirCvxAlEthCrvValue/10000)/100}M</span>
