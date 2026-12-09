@@ -12,7 +12,7 @@ import Transmuters from './Transmuters';
 import { Link } from "react-router-dom";
 //import { formatDate, datesEqual, wait } from './Functions';
 import { addresses, abis } from './Constants';
-import { MaskIcon, ThemeToggle } from './Icons';
+import { AlchemixLogo, MaskIcon, ThemeToggle } from './Icons';
 import { applyChartTheme } from './charts/chartTheme';
 import {
   Chart as ChartJS,
@@ -940,7 +940,7 @@ export default class App extends React.Component {
     <div className={`${this.state.isDarkMode ? 'App-dark-mode' : 'App'}`}>
       <div className="header-container">
         <div className="header-style">
-          <img className="alchemix-logo" src={ this.state.isDarkMode ? require('./logos/alchemix-stats-logo.svg').default : require('./logos/alchemix-stats-logo-light.svg').default } alt="Alchemix Stats" />
+          <AlchemixLogo suffix="STATS" />
         </div>
         <ThemeToggle isDarkMode={this.state.isDarkMode} onClick={() => this.toggleLightMode()} />
       </div>

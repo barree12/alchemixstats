@@ -193,10 +193,37 @@ html:has(.App-dark-mode) body {
   backdrop-filter: blur(16px);
 }
 
+/* The main app's wordmark (emblem and ALCHEMIX) with this site's name set
+   beside it. */
 .alchemix-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  color: var(--accent-ink);
+}
+
+.alchemix-logo-mark {
   display: block;
-  height: 3.75rem;
-  max-width: 100%;
+  flex: none;
+  width: calc(var(--logo-height) * 358 / 61);
+  height: var(--logo-height);
+  overflow: hidden;
+  --logo-height: 2.5rem;
+}
+
+.alchemix-logo-mark svg {
+  display: block;
+  width: calc(var(--logo-height) * 358 / 61);
+  height: var(--logo-height);
+}
+
+.alchemix-logo-suffix {
+  color: var(--foreground);
+  font-size: 2.05rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
 }
 
 .header-style {
@@ -1008,8 +1035,12 @@ html:has(.App-dark-mode) body {
     height: 4.5rem;
   }
 
-  .alchemix-logo {
-    height: 2.75rem;
+  .alchemix-logo-mark {
+    --logo-height: 2rem;
+  }
+
+  .alchemix-logo-suffix {
+    font-size: 1.65rem;
   }
 
   .weight-table {
@@ -1143,6 +1174,20 @@ html:has(.App-dark-mode) body {
 }
 
 @media (max-width: 500px) {
+  /* No room for the full wordmark beside the header controls: show the
+     emblem, which is the square at its left edge. */
+  .alchemix-logo {
+    gap: 0.5rem;
+  }
+
+  .alchemix-logo-mark {
+    width: var(--logo-height);
+  }
+
+  .alchemix-logo-suffix {
+    font-size: 1.25rem;
+  }
+
   .chart-container,
   .chart-container-2,
   .chart-container-3 {

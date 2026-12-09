@@ -5,13 +5,14 @@ import '../App.css';
 import ConvexDescription from './description/ConvexDescription';
 import VelodromeDescription from './description/VelodromeDescription';
 import { Link } from 'react-router-dom';
+import { AlchemixLogo } from '../Icons';
 
 export default class Earn extends Component {
   render() {
     return <div className="App-dark-mode">
       <div className="header-container">
         <div className="header-style">
-          <img className="alchemix-logo" src={ require('../logos/alchemix-earn-logo.svg').default } alt="ALCX earn logo" />
+          <AlchemixLogo suffix="EARN" />
         </div>
         <div className="header-switcher">
           <Link to="/" style={{ textDecoration: 'none' }}>
