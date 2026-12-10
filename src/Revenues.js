@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaskIcon } from './Icons';
 import LoadingComponent from './LoadingComponent';
 import ChartRevenues from './charts/ChartRevenues';
 import { addresses } from './Constants';
@@ -132,7 +133,7 @@ export default class Revenues extends React.Component {
         return (
             <>
                 <div className="section-header">
-                    <img src={ require('./logos/debt_thin.svg').default } alt="revenues logo" className="image3" />
+                    <MaskIcon src={ require('./logos/debt_thin.svg').default } className="image3" />
                     <h2>Revenue</h2>
                 </div>
                 <div className="summary">

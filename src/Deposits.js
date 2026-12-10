@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaskIcon } from './Icons';
 import ChartMainnetAlchemistUsdTVL from './charts/ChartMainnetAlchemistUsdTVL';
 import ChartMainnetAlchemistEthTVL from './charts/ChartMainnetAlchemistEthTVL';
 import ChartOptiAlchemistTVL from './charts/ChartOptiAlchemistTVL';
@@ -36,7 +37,7 @@ export default class Deposits extends React.Component {
         return (
             <>
                 <div className="section-header">
-                    <img src={ require('./logos/vaults.svg').default } alt="Vault logo" className="image3" />
+                    <MaskIcon src={ require('./logos/vaults.svg').default } className="image3" />
                     <h2>Deposits</h2>
                 </div>
                 <div className="summary">

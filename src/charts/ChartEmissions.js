@@ -2,6 +2,8 @@ import React from 'react';
 import { Chart } from 'react-chartjs-2';
 import { calculateEmissionScheduleChart, createDateArray } from '../Functions';
 import { saveAs } from 'file-saver'; 
+import { DownloadButton } from '../Icons';
+import { chartMuted, seriesFill, seriesLine } from './chartTheme';
 
 function saveCanvas() {
        //save to png
@@ -15,7 +17,7 @@ function ChartEmissions(){
   
     return (
       <div className="chart-container-2">
-        <div onClick={() => {saveCanvas()}}><img src={ require('../logos/download_button.png').default } alt="download logo" className="image-menu" /></div>
+        <DownloadButton onClick={() => {saveCanvas()}} />
         <Chart
           type='line'
           id='emissions'
@@ -24,25 +26,25 @@ function ChartEmissions(){
             datasets: [{
               label: 'Weekly Emissions',
               data: calculateEmissionScheduleChart().emissionArray,
-              backgroundColor: 'rgba(52,131,235,0.5)',
-              borderColor: 'rgba(52,131,235,1)',
-              borderWidth: 1,
+              backgroundColor: seriesFill(0),
+              borderColor: seriesLine(0),
+              borderWidth: 2,
               fill: true,
               //cubicInterpolationMode: 'monotone',
               //borderJoinStyle: 'round',
               //pointBorderWidth: 0,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(0),
               yAxisID: 'emissions',
             },
             {
               label: 'Total Supply',
               data: calculateEmissionScheduleChart().supplyArray,
-              backgroundColor: 'rgba(240,238,129,0.5)',
-              borderColor: 'rgba(240,238,129,1)',
-              borderWidth: 1,
+              backgroundColor: seriesFill(1),
+              borderColor: seriesLine(1),
+              borderWidth: 2,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(1),
               fill: true,
               yAxisID: 'supply',
             }]
@@ -57,9 +59,9 @@ function ChartEmissions(){
                   enabled: true,
                   intersect: false,
                   mode: 'index',
-                  cornerRadius: 1,
+                  cornerRadius: 8,
                   caretPadding: 5,
-                  caretSize: 10,
+                  caretSize: 6,
                   position: 'nearest',
                   displayColors: false,
                 },
@@ -67,7 +69,7 @@ function ChartEmissions(){
                   display: true,
                   position: 'top',
                   labels: {
-                    color: '#7b7b7b',
+                    color: chartMuted(),
                     usePointStyle: true,
                     pointStyle: 'circle'
                   }

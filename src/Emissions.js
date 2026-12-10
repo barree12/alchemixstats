@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaskIcon } from './Icons';
 import {emissionWeek, tokenEmission, currentStats, futureInflation } from './Functions';
 //import EmissionWeights from './EmissionWeights';
 //import ChartDonut from './charts/ChartDonut';
@@ -11,7 +12,7 @@ export default class Emissions extends React.Component {
         return (
             <>
                 <div className="section-header">
-                    <img src={ require('./logos/alcx_logo_only.svg').default } alt="ALCX logo" className="image3" />
+                    <MaskIcon src={ require('./logos/alcx_logo_only.svg').default } className="image3" />
                     <h2>ALCX Emissions</h2>
                 </div>
                 <div className="summary">

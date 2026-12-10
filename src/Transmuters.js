@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaskIcon } from './Icons';
 import ChartMainnetTransmuterUsd from './charts/ChartMainnetTransmuterUsd';
 import ChartMainnetTransmuterEth from './charts/ChartMainnetTransmuterEth';
 import ChartOptiTransmuterUsd from './charts/ChartOptiTransmuterUsd';
@@ -27,7 +28,7 @@ export default class Transmuters extends React.Component {
         return (
             <>
                 <div className="section-header">
-                    <img src={ require('./logos/vaults.svg').default } alt="Vault logo" className="image3" />
+                    <MaskIcon src={ require('./logos/vaults.svg').default } className="image3" />
                     <h2>Transmuters</h2>
                 </div>
                 <div className="summary">

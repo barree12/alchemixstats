@@ -15,8 +15,36 @@
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
     -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <link href="https://fonts.cdnfonts.com/css/montserrat" rel="stylesheet">
-    <link href="https://fonts.cdnfonts.com/css/neue-kabel" rel="stylesheet">
+    <link rel="preload" href="%PUBLIC_URL%/fonts/Montserrat/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "Montserrat";
+        src: url("%PUBLIC_URL%/fonts/Montserrat/Montserrat-VariableFont_wght.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      /* Beaufort Pro is licensed and not in this repo. Until the three files are
+         added under public/fonts/Beaufort_Pro, headings fall back to the serifs
+         named in the heading rule in src/App.css. */
+      @font-face {
+        font-family: "Beaufort";
+        src: url("%PUBLIC_URL%/fonts/Beaufort_Pro/BeauLigh.woff2") format("woff2");
+        font-weight: 300;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Beaufort";
+        src: url("%PUBLIC_URL%/fonts/Beaufort_Pro/BeauReg.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Beaufort";
+        src: url("%PUBLIC_URL%/fonts/Beaufort_Pro/BeauMed.woff2") format("woff2");
+        font-weight: 500;
+        font-display: swap;
+      }
+    </style>
     <!--
       Notice the use of %PUBLIC_URL% in the tags above.
       It will be replaced with the URL of the `public` folder during the build.

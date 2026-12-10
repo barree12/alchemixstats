@@ -12,8 +12,13 @@ import Transmuters from './Transmuters';
 import { Link } from "react-router-dom";
 //import { formatDate, datesEqual, wait } from './Functions';
 import { addresses, abis } from './Constants';
+import { AlchemixLogo, MaskIcon, ThemeToggle } from './Icons';
+import { applyChartTheme } from './charts/chartTheme';
 import {
   Chart as ChartJS,
+  BarController,
+  DoughnutController,
+  LineController,
   CategoryScale,
   LinearScale,
   TimeScale,
@@ -34,6 +39,16 @@ const web3 = new Web3('https://eth-mainnet.public.blastapi.io');
 const web3optimism = new Web3('https://mainnet.optimism.io');
 //const web3optimism = new Web3('https://opt-mainnet.g.alchemy.com/v2/p9poBr_K0kBvzVt3V6Lo1wasL9r32FpP');
 const web3arbitrum = new Web3('https://arb1.arbitrum.io/rpc')
+
+// `mono` icons are single-colour line art, painted in the current ink.
+const tabs = [
+  { id: 'treasury', label: 'Holdings', icon: require('./logos/treasury_thin.svg').default, mono: true },
+  { id: 'emissions', label: 'ALCX Emissions', icon: require('./logos/alcx_logo_only.svg').default, mono: true },
+  { id: 'deposits', label: 'Deposits', icon: require('./logos/vaults.svg').default, mono: true },
+  { id: 'transmuters', label: 'Transmuters', icon: require('./logos/vaults.svg').default, mono: true },
+  { id: 'revenues', label: 'Revenue', icon: require('./logos/debt_thin.svg').default, mono: true },
+  { id: 'alassets', label: 'alAssets', icon: require('./logos/alusd.svg').default, mono: false },
+];
 //const web3metis = new Web3('https://metis-mainnet.public.blastapi.io')
 
 export default class App extends React.Component {
@@ -900,7 +915,12 @@ export default class App extends React.Component {
   let ethDepositsUsd = Math.round((v3MainnetAlchemistEthTvlUsd + v3OptimismAlchemistEthTvlUsd)*100)/100;
   let alEthFrxEthTotalValue = (this.state.tokenPricesLoading || this.state.stakingLoading) ? 0 : this.state.alAssetCrvSupply.alEthFrxEthValue * this.state.tokenPrices.eth;
   let alEthWethArbiTotalValue = (this.state.tokenPricesLoading || this.state.stakingLoading) ? 0 : this.state.alAssetCrvSupply.arbiAlEthWeth * this.state.tokenPrices.eth;
+  // The generic <Chart type=...> component does not register controllers,
+  // and a production build drops the ones nothing registers.
   ChartJS.register(
+    BarController,
+    DoughnutController,
+    LineController,
     CategoryScale,
     LinearScale,
     TimeScale,
@@ -913,24 +933,16 @@ export default class App extends React.Component {
     Legend,
     Filler
   )
+  // After register: the tooltip defaults do not exist until Tooltip is registered.
+  applyChartTheme(this.state.isDarkMode);
   
   return (
     <div className={`${this.state.isDarkMode ? 'App-dark-mode' : 'App'}`}>
       <div className="header-container">
         <div className="header-style">
-          <img className="alchemix-logo" src={ require('./logos/alchemix-stats-logo.svg').default } alt="ALCX logo" />
+          <AlchemixLogo suffix="STATS" />
         </div>
-        <div onClick={() => this.toggleLightMode()}>
-          {this.state.isDarkMode ? <img className="image-menu" src={ require('./logos/dark_mode.png').default } alt="dark mode button" /> : <img className="image-menu" src={ require('./logos/light_mode.png').default } alt="light mode button" />}
-        </div>
-        {/*<div className="header-switcher">
-          <Link to="/" style={{ textDecoration: 'none' }}>
-            <img className="header-button" src={ require('./logos/stats_active.svg').default } alt="stats button" />
-          </Link>
-          <Link to="/earn" style={{ textDecoration: 'none' }}>
-            <img className="header-button" src={ require('./logos/earn_inactive.svg').default } alt="earn button" />
-          </Link>
-        </div>*/}
+        <ThemeToggle isDarkMode={this.state.isDarkMode} onClick={() => this.toggleLightMode()} />
       </div>
       <br/>
       <Overview 
@@ -942,132 +954,17 @@ export default class App extends React.Component {
         lpsLoading={this.state.lpsLoading} isDarkMode={this.state.isDarkMode}
         v2CurrentLoading={this.state.v2CurrentLoading} debankDataLoading={this.state.debankDataLoading}
       />
-      <div className="button-group-large-screen">
       <div className="general-switcher-container">
-    
-            <div className={`${this.state.isDarkMode ? 'menu-switcher-dark-mode' : 'menu-switcher'}`}>
-                {this.state.activeTab === "treasury" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("treasury")}}>
-                    <img src={ require('./logos/treasury_thin.svg').default } alt="alethcurve logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Holdings</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("treasury")}}>
-                    <img src={ require('./logos/treasury_thin.svg').default } alt="alethcurve logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Holdings</div>
-                </div>}
-                {this.state.activeTab === "emissions" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("emissions")}}>
-                    <img src={ require('./logos/alcx_logo_only.svg').default } alt="alcx logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">ALCX Emissions</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("emissions")}}>
-                    <img src={ require('./logos/alcx_logo_only.svg').default } alt="alcx logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">ALCX Emissions</div>
-                </div>}
-                {this.state.activeTab === "deposits" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("deposits")}}>
-                    <img src={ require('./logos/vaults.svg').default } alt="vaults logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Deposits</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("deposits")}}>
-                    <img src={ require('./logos/vaults.svg').default } alt="vaults logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Deposits</div>
-                </div>}
-                {this.state.activeTab === "transmuters" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("transmuters")}}>
-                    <img src={ require('./logos/vaults.svg').default } alt="vaults logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Transmuters</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("transmuters")}}>
-                    <img src={ require('./logos/vaults.svg').default } alt="vaults logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Transmuters</div>
-                </div>}
-                {this.state.activeTab === "revenues" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("revenues")}}>
-                    <img src={ require('./logos/debt_thin.svg').default } alt="revenues logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Revenue</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("revenues")}}>
-                    <img src={ require('./logos/debt_thin.svg').default } alt="revenues logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Revenue</div>
-                </div>}
-                {this.state.activeTab === "alassets" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("alassets")}}>
-                    <img src={ require('./logos/alusd.svg').default } alt="alethcurve logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">alAssets</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("alassets")}}>
-                    <img src={ require('./logos/alusd.svg').default } alt="alethcurve logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">alAssets</div>
-                </div>}
-            </div>
-          </div>
-      </div>
-      <br/>
-      <div className="button-group-small-screen">
-          <div className="general-switcher-container">
-    
-            <div className={`${this.state.isDarkMode ? 'menu-switcher-dark-mode' : 'menu-switcher'}`}>
-                {this.state.activeTab === "treasury" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("treasury")}}>
-                    <img src={ require('./logos/treasury_thin.svg').default } alt="treasury logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Holdings</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("treasury")}}>
-                    <img src={ require('./logos/treasury_thin.svg').default } alt="treasury logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Holdings</div>
-                </div>}
-                {this.state.activeTab === "emissions" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("emissions")}}>
-                    <img src={ require('./logos/alcx_logo_only.svg').default } alt="alcx logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">ALCX Emissions</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("emissions")}}>
-                    <img src={ require('./logos/alcx_logo_only.svg').default } alt="alcx logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">ALCX Emissions</div>
-                </div>}
-                {this.state.activeTab === "deposits" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("deposits")}}>
-                    <img src={ require('./logos/vaults.svg').default } alt="vaults logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Deposits</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("deposits")}}>
-                    <img src={ require('./logos/vaults.svg').default } alt="vaults logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Deposits</div>
-                </div>}
-              </div>
-            </div>
-          <div className="general-switcher-container">
-              <div className={`${this.state.isDarkMode ? 'menu-switcher-dark-mode' : 'menu-switcher'}`}>
-                {this.state.activeTab === "transmuters" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("transmuters")}}>
-                    <img src={ require('./logos/vaults.svg').default } alt="transmuters logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Transmuters</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("transmuters")}}>
-                    <img src={ require('./logos/debt_thin.svg').default } alt="revenues logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Transmuters</div>
-                </div>}
-                {this.state.activeTab === "revenues" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("revenues")}}>
-                    <img src={ require('./logos/debt_thin.svg').default } alt="revenues logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Revenue</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("revenues")}}>
-                    <img src={ require('./logos/debt_thin.svg').default } alt="revenues logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">Revenue</div>
-                </div>}
-                {this.state.activeTab === "alassets" ? 
-                <div className="general-switcher-buttons-active" onClick={() => {this.selectTab("alassets")}}>
-                    <img src={ require('./logos/alusd.svg').default } alt="alassets logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">alAssets</div>
-                </div> :
-                <div className="general-switcher-buttons-inactive" onClick={() => {this.selectTab("alassets")}}>
-                    <img src={ require('./logos/alusd.svg').default } alt="alassets logo" className="image-menu" />
-                    <div className="general-switcher-buttons-inside">alAssets</div>
-                </div>}
-            </div>
-          </div>
+        <div className="menu-switcher" role="tablist" aria-label="Sections">
+          {tabs.map((tab) => (
+            <button type="button" role="tab" key={tab.id} aria-selected={this.state.activeTab === tab.id}
+              className={this.state.activeTab === tab.id ? 'general-switcher-buttons-active' : 'general-switcher-buttons-inactive'}
+              onClick={() => {this.selectTab(tab.id)}}>
+              {tab.mono ? <MaskIcon src={tab.icon} className="image-menu" /> : <img src={tab.icon} alt="" className="image-menu" />}
+              <span className="general-switcher-buttons-inside">{tab.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
       <br/>
       <br/>

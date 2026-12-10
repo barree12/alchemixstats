@@ -1,6 +1,7 @@
 import React from 'react';
 import { Chart } from 'react-chartjs-2';
 import 'chartjs-adapter-date-fns';
+import { chartMuted, seriesLine } from './chartTheme';
 
 export default class ChartAlEthConvexRates extends React.Component {
 
@@ -15,21 +16,21 @@ export default class ChartAlEthConvexRates extends React.Component {
             datasets: [{
               label: 'alETH-frxETH',
               data: this.props.convexRates.alEthFrxEth,
-              backgroundColor: 'rgba(54, 181, 195, 0.8)',
-              borderColor: 'rgba(54, 181, 195,1)',
-              borderWidth: 1,
+              backgroundColor: seriesLine(0),
+              borderColor: seriesLine(0),
+              borderWidth: 2,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(0),
               fill: false,
             },
             {
               label: 'alETH-WETH',
               data: this.props.convexRates.alEthWeth,
-              backgroundColor: 'rgba(240,238,129,0.8)',
-              borderColor: 'rgba(240,238,129,1)',
-              borderWidth: 1,
+              backgroundColor: seriesLine(1),
+              borderColor: seriesLine(1),
+              borderWidth: 2,
               pointRadius: 0,
-              pointBorderColor: '#ffffff',
+              pointBorderColor: seriesLine(1),
               fill: false,
             }]
           }}
@@ -43,9 +44,9 @@ export default class ChartAlEthConvexRates extends React.Component {
                   enabled: true,
                   intersect: false,
                   mode: 'index',
-                  cornerRadius: 1,
+                  cornerRadius: 8,
                   caretPadding: 5,
-                  caretSize: 10,
+                  caretSize: 6,
                   position: 'nearest',
                   displayColors: false,
                   callbacks: {
@@ -66,7 +67,7 @@ export default class ChartAlEthConvexRates extends React.Component {
                   display: true,
                   position: 'top',
                   labels: {
-                    color: '#7b7b7b',
+                    color: chartMuted(),
                     usePointStyle: true,
                     pointStyle: 'circle'
                   }

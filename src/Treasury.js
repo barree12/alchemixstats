@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaskIcon } from './Icons';
 import ChartCrvPoolRatios from './charts/ChartCrvPoolRatios';
 //import { Button, ButtonGroup } from '@mui/material';
 import { styleNumber } from './Functions';
@@ -132,7 +133,7 @@ export default class Treasury extends React.Component {
         return (
             <>
                 <div className="section-header">
-                    <img src={ require('./logos/treasury_thin.svg').default } alt="Treasury logo" className="image3" />
+                    <MaskIcon src={ require('./logos/treasury_thin.svg').default } className="image3" />
                     <h2>Holdings</h2>
                 </div>
 
