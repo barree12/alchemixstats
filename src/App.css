@@ -140,18 +140,18 @@ html:has(.App-dark-mode) body {
   }
 }
 
-/* Section titles carry the brand serif in the accent ink; card titles stay
-   in the UI face so a card reads as one block. */
+/* Section titles are set in the UI face, like the main app, in the accent
+   ink. */
 .App h1,
 .App h2,
 .App-dark-mode h1,
 .App-dark-mode h2 {
   margin: 2rem 0 1.5rem;
   color: var(--accent-ink);
-  font-family: "Beaufort", "Cormorant Garamond", Georgia, serif;
-  font-weight: 500;
+  font-family: inherit;
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   text-wrap: pretty;
 }
 

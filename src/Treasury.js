@@ -37,6 +37,9 @@ import vaultLogo from './logos/vaults.svg';
 import wethLogo from './logos/weth.png';
 import stethLogo from './logos/steth.png';
 import iusdLogo from './logos/iusd.png';
+import alUsdbLogo from './logos/alusdb.svg';
+import msEthLogo from './logos/mseth.png';
+import msUsdLogo from './logos/msusd.png';
 import LoadingComponent from './LoadingComponent';
 
 export default class Treasury extends React.Component {
@@ -122,6 +125,12 @@ export default class Treasury extends React.Component {
         case "stETH": returnLogo = stethLogo;
         break;
         case "iUSD": returnLogo = iusdLogo;
+        break;
+        case "alUSDb": returnLogo = alUsdbLogo;
+        break;
+        case "msETH": returnLogo = msEthLogo;
+        break;
+        case "msUSD": returnLogo = msUsdLogo;
         break;
         default: returnLogo = otherLogo;
         }
