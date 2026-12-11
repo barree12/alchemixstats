@@ -198,7 +198,7 @@ html:has(.App-dark-mode) body {
 .alchemix-logo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.875rem;
   min-width: 0;
   color: var(--accent-ink);
 }
@@ -218,12 +218,26 @@ html:has(.App-dark-mode) body {
   height: var(--logo-height);
 }
 
+/* The site name follows the wordmark behind a thin divider, as on the docs
+   site: small, regular weight, muted. */
 .alchemix-logo-suffix {
-  color: var(--foreground);
-  font-size: 2.05rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: var(--muted-foreground);
+  font-size: 1.1rem;
   font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
+}
+
+.alchemix-logo-suffix::before {
+  content: "";
+  flex: none;
+  width: 1px;
+  height: 1.5rem;
+  background: currentColor;
+  opacity: 0.5;
 }
 
 .header-style {
@@ -1040,7 +1054,11 @@ html:has(.App-dark-mode) body {
   }
 
   .alchemix-logo-suffix {
-    font-size: 1.65rem;
+    font-size: 1rem;
+  }
+
+  .alchemix-logo-suffix::before {
+    height: 1.25rem;
   }
 
   .weight-table {
@@ -1185,7 +1203,7 @@ html:has(.App-dark-mode) body {
   }
 
   .alchemix-logo-suffix {
-    font-size: 1.25rem;
+    gap: 0.5rem;
   }
 
   .chart-container,

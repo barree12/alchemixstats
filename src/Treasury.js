@@ -213,6 +213,7 @@ export default class Treasury extends React.Component {
                             <div className="map-row"><span className="small-table-row"><img src={this.getLogo("alusdfraxbp")} alt="logo" className="image" />alUSD-frxUSD</span><span className="table-text-bold">${styleNumber(this.props.debankData.alUsdFrxUsdInElixir)}</span></div>
                             <div className="map-row"><span className="small-table-row"><img src={this.getLogo("alethfrxethcurve")} alt="logo" className="image" />alETH-frxETH</span><span className="table-text-bold">${styleNumber(this.props.debankData.alEthFrxEthInElixir)}</span></div>
                             <div className="map-row"><span className="small-table-row"><img src={this.getLogo("dola")} alt="logo" className="image" />alUSD-sDOLA</span><span className="table-text-bold">${styleNumber(this.props.debankData.alUsdSdolaInElixir)}</span></div>
+                            <div className="map-row"><span className="small-table-row"><img src={this.getLogo("msUSD")} alt="logo" className="image" />msUSD-frxUSD</span><span className="table-text-bold">${styleNumber(this.props.debankData.msUsdFraxBpInElixir)}</span></div>
                               
                             <div className="map-row"><span className="small-table-row-2">TOTAL</span><span className="important-3">${styleNumber(this.props.debankData.totalElixir)}</span></div>
                             </div>
