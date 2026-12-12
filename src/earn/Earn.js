@@ -12,7 +12,7 @@ export default class Earn extends Component {
     return <div className="App-dark-mode">
       <div className="header-container">
         <div className="header-style">
-          <AlchemixLogo suffix="EARN" />
+          <AlchemixLogo suffix="Earn" />
         </div>
         <div className="header-switcher">
           <Link to="/" style={{ textDecoration: 'none' }}>

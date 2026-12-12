@@ -511,6 +511,7 @@ export default class App extends React.Component {
     let arbiCurveAlEthWethAddress = '0xd1af6aa20925875bfd3b3159f4cf92eb3cb13f3d';
     let msUsdFraxBpId = '0x9bf0216c1be33dd00aca3c558b500f1e294685e6';
     let alUsdFrxUsdId = '0xf368868d253d7f956529ee55515fea250c67e890';
+    let msUsdFrxUsdStakeDaoId = '0x4fdb3cb3dbd6d24b64276645c1adcb85cbb39dc6';
     
     let tempDebankCalc = {};
     let tokensConcat = [];
@@ -668,7 +669,7 @@ export default class App extends React.Component {
             if(elixirProtocolsConcat[i].portfolio_item_list[j].pool.id === alEthFrxEthConvexId) alEthFrxEthInElixir += elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].amount * elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].price;
             if(elixirProtocolsConcat[i].portfolio_item_list[j].pool.id === alUsdSdolaConvexId) alUsdSdolaInElixir += elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].amount * elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].price;
             if(elixirProtocolsConcat[i].portfolio_item_list[j].pool.id === alUsdFrxUsdId) alUsdFrxUsdInElixir += elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].amount * elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].price;
-            if(elixirProtocolsConcat[i].portfolio_item_list[j].pool.id === msUsdFraxBpId) msUsdFraxBpInElixir += elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].amount * elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].price;
+            if(elixirProtocolsConcat[i].portfolio_item_list[j].pool.id === msUsdFraxBpId || elixirProtocolsConcat[i].portfolio_item_list[j].pool.id === msUsdFrxUsdStakeDaoId) msUsdFraxBpInElixir += elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].amount * elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].price;
             if(elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].symbol === "alUSD" ||
             elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].symbol === "FRAX" ||
             elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].symbol === "USDC") alUsdBackingTokensInElixir += elixirProtocolsConcat[i].portfolio_item_list[j].asset_token_list[k].amount;
@@ -940,7 +941,7 @@ export default class App extends React.Component {
     <div className={`${this.state.isDarkMode ? 'App-dark-mode' : 'App'}`}>
       <div className="header-container">
         <div className="header-style">
-          <AlchemixLogo suffix="STATS" />
+          <AlchemixLogo suffix="Stats" />
         </div>
         <ThemeToggle isDarkMode={this.state.isDarkMode} onClick={() => this.toggleLightMode()} />
       </div>
