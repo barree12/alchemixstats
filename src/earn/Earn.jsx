@@ -1,9 +1,11 @@
 import React, { Component } from 'react';
 import EarnConvex from './EarnConvex';
-import EarnVelo from './EarnVelo';
+import EarnAero from './EarnAero';
+import EarnFrontier from './EarnFrontier';
 import '../App.css';
 import ConvexDescription from './description/ConvexDescription';
-import VelodromeDescription from './description/VelodromeDescription';
+import AeroDescription from './description/AeroDescription';
+import FrontierDescription from './description/FrontierDescription';
 import { Link } from 'react-router-dom';
 import { AlchemixLogo } from '../Icons';
 import imgStatsInactiveSvg from '../logos/stats_inactive.svg';
@@ -70,7 +72,8 @@ export default class Earn extends Component {
           </div>
           
           <EarnConvex />
-          <EarnVelo />
+          <EarnAero />
+          <EarnFrontier />
           </div>
           <br/>
           <h2>
@@ -141,7 +144,8 @@ export default class Earn extends Component {
       <h2>Protocol Descriptions</h2>
       <div className="description-all">
         <ConvexDescription />
-        <VelodromeDescription />
+        <AeroDescription />
+        <FrontierDescription />
         {/*<PremiaDescription />*/}
         {/*<BeetsDescription />*/}
         {/*<PancakeSwapDescription />*/}
