@@ -1,0 +1,81 @@
+import React from 'react';
+import { MaskIcon } from './Icons';
+import LoadingComponent from './LoadingComponent';
+import imgAlusdSvg from './logos/alusd.svg';
+import imgAlethBlueSvg from './logos/aleth_blue.svg';
+import imgDaiPng from './logos/dai.png';
+import imgEthPng from './logos/eth.png';
+import imgTreasuryThinSvg from './logos/treasury_thin.svg';
+import imgOtherLogoPng from './logos/other_logo.png';
+import imgTransmuterSvg from './logos/transmuter.svg';
+import imgAlusdCrvPng from './logos/alusd_crv.png';
+import imgEthAlethPng from './logos/eth_aleth.png';
+//import { formatDateNumber } from './Functions';
+
+export default class Overview extends React.Component { 
+
+    render(){
+        let alUsdLiquidity = this.props.lpsLoading ? 0 : Math.round(this.props.lps.alUsdIn3Crv/10000 + this.props.lps.crv3In3Crv/10000 + this.props.lps.alUsdInCurveDola/10000 + this.props.lps.sdolaInCurveDola/10000 + this.props.lps.alUsdInCurveFrxUsd/10000 + this.props.lps.frxUsdInCurveFrxUsd/10000 + this.props.lps.alUsdInUsdcCurve/10000 + this.props.lps.usdcInUsdcCurve/10000)/100;
+        let alEthLiquidity = (this.props.lpsLoading || this.props.tokenPricesLoading) ? 0 : Math.round((this.props.lps.alEthInAlEthWethCrv + this.props.lps.alEthInSaddle + this.props.lps.wethInAlEthWethCrv + this.props.lps.wethInSaddle + this.props.lps.sEthInSaddle + this.props.lps.alEthInFrxEthCrv + this.props.lps.frxEthInFrxEthCrv)*this.props.ethPrice/10000)/100;
+        let deposits = Math.round((this.props.stablecoinDeposits + this.props.ethDepositsUsd)*100)/100;
+        return (
+            <>
+                <h2>Protocol Summary</h2>
+                <div className="overview">
+                    <span className="flex-row">
+                        <span>Total Protocol TVL:&nbsp;</span>
+                        <div className="important">${Math.round(deposits*100+this.props.debankData.totalElixir/10000)/100}M</div>
+                    </span>
+                    <br/>
+                    <span>
+                        The Alchemix quarterly financial reports are available in the <a target="_blank" rel="noreferrer" href="https://docs.alchemix.fi/user/financial-reports">Alchemix docs</a><br/>
+                        Octav dashboards are also available in addition to this UI, you can find all of the URLs under the Holdings tab below.<br/>
+                        An <a target="_blank" rel="noreferrer" href="https://app.alphaday.com/b/alchemix/">information dashboard</a> is maintained by Alphaday, where you can keep up to date with all things Alchemix!
+                    </span>
+                    {(this.props.tokenPricesLoading || this.props.alUsdPegLoading || this.props.alEthPegLoading || this.props.v2CurrentLoading || this.props.debankDataLoading) ? <LoadingComponent /> :
+                    <div className="tvl-tables-3">
+                        <div className="small-table-4">
+                            <h3>alAssets</h3>
+                            <div className="small-table-inner-7">
+                                <span className="small-table-row"><img src={ imgAlusdSvg } alt="alethcurve logo" className="image" /></span><span className="table-text-bold">alUSD</span><span className="table-text-bold"></span>
+                                <span className="small-table-row"></span><span className="table-text-title-margin">Mainnet liquidity</span><span className="important-5">${alUsdLiquidity}M</span>
+                                <span className="small-table-row"></span><span className="important-4"></span><span className="table-text-bold"></span>
+                                <span className="small-table-row"><img src={ imgAlethBlueSvg } alt="alethcurve logo" className="image" /></span><span className="table-text-bold">alETH</span><span></span>
+                                <span className="small-table-row"></span><span className="table-text-title-margin">Mainnet liquidity</span><span className="important-5">${alEthLiquidity}M</span>
+                            </div>
+                        </div>
+                        <div className="small-table-4">
+                            <h3>Deposits</h3>
+                            <div className="small-table-inner-9">
+                                <span className="small-table-row"><img src={ imgDaiPng } alt="dai logo" className="image" /></span><span className="table-text-title">Stable Vaults</span><span className="important-2">${this.props.stablecoinDeposits}M</span>
+                                <span className="small-table-row"><img src={ imgEthPng } alt="eth logo" className="image" /></span><span className="table-text-title">ETH Vaults</span><span className="important-2">{this.props.ethDeposits} ETH</span>
+                                <span className="small-table-row"></span><span className="table-text-title">ETH price</span><span className="important-2">${Math.round(this.props.ethPrice*100)/100}</span>
+                                <span className="small-table-row"></span><span className="table-text-title">ETH Vaults ($)</span><span className="important-2">${this.props.ethDepositsUsd}M</span>
+                                <span className="small-table-row"></span><span className="important-4"></span><span className="table-text-bold"></span>
+                                <span className="small-table-row"></span><span className="table-text-bold">TOTAL</span><span className="important-2">${deposits}M</span>
+                            </div>
+                            
+                        </div>
+                        <div className="small-table-4">
+                            <h3>Treasury and Elixirs</h3>
+                            <div className="small-table-inner-9">
+                                <span className="small-table-row"></span><span className="table-text-bold">Treasury</span><span>USD value</span>
+                                <span className="small-table-row"><MaskIcon src={ imgTreasuryThinSvg } className="image" /></span><span className="table-text-title">Total Treasury</span><span className="important-2">${Math.round((this.props.debankData.totalTreasury + this.props.debankData.totalTreasuryStrategic)/10000)/100}M</span>
+                                <span className="small-table-row"><img src={ imgOtherLogoPng } alt="alusd3crv logo" className="image" /></span><span className="table-text-title">Non-ALCX Treasury</span><span className="important-2">${Math.round(this.props.debankData.nonAlcxTreasury/10000)/100}M</span>
+                                <span className="small-table-row"></span><span className="important-4"></span><span className="table-text-bold"></span>
+                                <span className="small-table-row"></span><span className="table-text-bold">Elixirs</span><span>USD value</span>
+                                <span className="small-table-row"><MaskIcon src={ imgTransmuterSvg } className="image" /></span><span className="table-text-title">Total Elixirs</span><span className="important-2">${Math.round(this.props.debankData.totalElixir/10000)/100}M</span>
+
+                                {/*<span className="small-table-row"><img src={ imgAlusdCrvPng } alt="alusd3crv logo" className="image" /></span><span className="table-text-title">alUSD3Crv</span><span className="table-text-bold">{Math.round(this.props.treasury.cvxAlUsd3CrvElixir/10000)/100}M</span><span className="important-2">${Math.round(this.props.treasury.cvxAlUsd3CrvElixir/10000)/100}M</span>
+                                <span className="small-table-row"><img src={ imgEthAlethPng } alt="alethcurve logo" className="image" /></span><span className="table-text-title">alETHCrv</span><span className="table-text-bold">{Math.round(this.props.treasury.cvxAlEthCrvElixir)}</span><span className="important-2">${Math.round(this.props.elixirCvxAlEthCrvValue/10000)/100}M</span>
+                                <span className="small-table-row"><img src={ imgDaiPng } alt="DAI logo" className="image" /></span><span className="table-text-title">DAI</span><span className="table-text-bold">{Math.round(this.props.treasury.daiInElixir/10000)/100}M</span><span className="important-2">${Math.round(this.props.treasury.daiInElixir/10000)/100}M</span>
+                                <span className="small-table-row"><img src={ imgEthPng } alt="ETH logo" className="image" /></span><span className="table-text-title">ETH</span><span className="table-text-bold">{Math.round(this.props.treasury.wethInElixir)}</span><span className="important-2">${Math.round(this.props.wethInElixirUsd/10000)/100}M</span>
+        <span className="small-table-row-2"></span><span></span><span className="important-3">Total</span><span className="important-3">${Math.round((this.props.elixirCvxAlEthCrvValue+this.props.treasury.cvxAlUsd3CrvElixir+this.props.treasury.daiInElixir+this.props.wethInElixirUsd)/10000)/100}M</span>*/}
+                            </div>
+                        </div>
+                    </div>}
+                </div>
+            </>
+        );
+    }
+}
