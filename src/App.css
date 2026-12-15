@@ -1214,6 +1214,12 @@ html:has(.App-dark-mode) body {
 
   /* The fixed column widths add up to more than a phone is wide, which
      pushed the strategy names off the left edge. */
+  /* Each protocol's block spans the table, so every block's rows line up
+     whatever the length of its pool names. */
+  .earn-yield > div {
+    width: 100%;
+  }
+
   .earn-yield-row {
     width: 100%;
   }
