@@ -28,7 +28,7 @@ export default class Overview extends React.Component {
                     </span>
                     <br/>
                     <span>
-                        The Alchemix quarterly financial reports are available in the <a target="_blank" rel="noreferrer" href="https://docs.alchemix.fi/user/financial-reports">Alchemix GitBook</a><br/>
+                        The Alchemix quarterly financial reports are available in the <a target="_blank" rel="noreferrer" href="https://docs.alchemix.fi/user/financial-reports">Alchemix docs</a><br/>
                         Octav dashboards are also available in addition to this UI, you can find all of the URLs under the Holdings tab below.<br/>
                         An <a target="_blank" rel="noreferrer" href="https://app.alphaday.com/b/alchemix/">information dashboard</a> is maintained by Alphaday, where you can keep up to date with all things Alchemix!
                     </span>
