@@ -14,7 +14,7 @@ Install the dependencies first:
 npm ci
 ```
 
-### `npm run dev`
+### `npm run dev` (or `npm start`)
 
 Starts the development server with hot reload at [http://localhost:3000](http://localhost:3000).
 

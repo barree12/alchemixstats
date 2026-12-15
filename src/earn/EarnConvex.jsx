@@ -27,13 +27,18 @@ export default class EarnConvex extends Component {
   }
     
   parseResult(result){
-    //console.log(result)
-    let aprDola = result.apys["factory-stable-ng-320"].baseApy + result.apys["factory-stable-ng-320"].crvApy;
-    let aprAlEth = result.apys["factory-stable-ng-36"].baseApy + result.apys["factory-stable-ng-36"].crvApy;
-    let aprFrax = result.apys["factory-v2-147"].baseApy + result.apys["factory-v2-147"].crvApy;
-    let aprFrxEth = result.apys["factory-v2-253"].baseApy + result.apys["factory-v2-253"].crvApy;
-    let aprPxEth = result.apys["factory-stable-ng-268"].baseApy + result.apys["factory-stable-ng-268"].crvApy;
-    let aprAlcxFbp = result.apys["factory-crypto-96"].baseApy + result.apys["factory-crypto-96"].crvApy;
+    // The feed keys pools by chain and pool address (it used to key them by
+    // Curve factory id).
+    const apr = (poolAddress) => {
+      const pool = result.apys["ethereum-" + poolAddress];
+      return pool ? pool.baseApy + pool.crvApy : 0;
+    };
+    let aprDola = apr("0x460638e6f7605b866736e38045c0de8294d7d87f");
+    let aprAlEth = apr("0x8efd02a0a40545f32dba5d664cbbc1570d3fedf6");
+    let aprFrax = apr("0xb30da2376f63de30b42dc055c93fa474f31330a5");
+    let aprFrxEth = apr("0xb657b895b265c38c53fff00166cf7f6a3c70587d");
+    let aprPxEth = apr("0x30bf3e17cad0baf1d6b64079ec219808d2708feb");
+    let aprAlcxFbp = apr("0x4149d1038575ce235e03e03b39487a80fd709d31");
     this.setState({ aprLoading: false, 
       aprDola: aprDola, 
       aprAlEth: aprAlEth, 
